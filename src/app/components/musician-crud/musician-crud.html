@@ -1,0 +1,87 @@
+<div class="container">
+  <h1>Gestión de Músicos</h1>
+
+  <!-- Formulario para agregar nuevo músico -->
+  <div class="form-section">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nombre-input">Nombre</label>
+        <input
+          id="nombre-input"
+          type="text"
+          [(ngModel)]="newMusician.nombre"
+          placeholder="Nombre"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="genero-input">Género</label>
+        <input
+          id="genero-input"
+          type="text"
+          [(ngModel)]="newMusician.genero"
+          placeholder="Género"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="pais-input">País</label>
+        <input
+          id="pais-input"
+          type="text"
+          [(ngModel)]="newMusician.pais"
+          placeholder="País"
+          class="form-control"
+        />
+      </div>
+
+      <button (click)="createMusician()" class="btn btn-primary btn-add">
+        {{ editingId ? 'Actualizar' : 'Agregar' }}
+      </button>
+
+      <button *ngIf="editingId" (click)="cancelEdit()" class="btn btn-secondary btn-add">
+        Cancelar
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla de músicos -->
+  <div class="table-section">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Género</th>
+          <th>País</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let musician of musicians">
+          <td>{{ musician.nombre }}</td>
+          <td>{{ musician.genero }}</td>
+          <td>{{ musician.pais }}</td>
+
+          <!-- Botones de acciones -->
+          <td class="actions-cell">
+            <button (click)="startEdit(musician)" class="btn btn-sm btn-warning" title="Editar">
+              ✏️
+            </button>
+            <button (click)="deleteMusician(musician.id)" class="btn btn-sm btn-danger" title="Eliminar">
+              🗑️
+            </button>
+          </td>
+        </tr>
+
+        <!-- Mensaje cuando no hay músicos -->
+        <tr *ngIf="musicians.length === 0">
+          <td colspan="4" class="text-center">
+            No hay registros
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
